@@ -12,7 +12,7 @@
   --color-period: #a0a3bd;
   --color-btn-outline: #d9dbe9;
   --gradient-accent: linear-gradient(186deg, #8c82ff 0%, #4a3aff 100%);
-  --gradient-featured-top: linear-gradient(180deg, rgba(140, 130, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%);
+  --gradient-featured-top: radial-gradient(#D2CEFF, #897FFF);
   --bg-page: #f3f4f8;
   --bg-card: #ffffff;
   --font: "Inter", system-ui, sans-serif;
@@ -86,10 +86,16 @@ body {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 160px;
+  height: 174px;
+  width: 100%;
+  left: 67px;
+  top: -76px;
+  transform: rotate(7deg);
+  opacity: .7;
+  border-radius: 90px;
+  filter: blur(100px);
   background: var(--gradient-featured-top);
   pointer-events: none;
-  border-radius: 24px 24px 0 0;
 }
 
 .card__header {
@@ -250,12 +256,6 @@ body {
   width: 20px;
   height: 20px;
   background: url("img/check-icon.svg") center / contain no-repeat;
-}
-
-@media (max-width: 899px) {
-  .card--featured {
-    order: -1;
-  }
 }
 
 @media (max-width: 480px) {
