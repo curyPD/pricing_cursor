@@ -27,10 +27,11 @@ html {
   --color-body: #6f6c8f;
   --color-period: #a0a3bd;
   --color-btn-outline: #d9dbe9;
-  --gradient-accent: linear-gradient(6deg, #8c82ff 0%, #4a3aff 100%);
+  --gradient-accent: linear-gradient(186deg, #8c82ff 0%, #4a3aff 100%);
+  --gradient-featured-top: linear-gradient(180deg, rgba(140, 130, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%);
   --bg-page: #f3f4f8;
   --bg-card: #ffffff;
-  --font: "DM Sans", system-ui, sans-serif;
+  --font: "Inter", system-ui, sans-serif;
 }
 
 body {
@@ -52,18 +53,18 @@ body {
 .pricing__grid {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: 3.9rem;
   width: 100%;
   max-width: 124.4rem;
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 900px) {
   .pricing__grid {
     flex-direction: row;
     flex-wrap: nowrap;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
   }
 }
 
@@ -72,21 +73,61 @@ body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 35.6rem;
   padding: 3.2rem;
   background: var(--bg-card);
   border-radius: 2.4rem;
   box-shadow: 0 0.4rem 2.4rem rgba(23, 15, 73, 0.06);
 }
 
+@media (min-width: 900px) {
+  .card {
+    width: 35.6rem;
+    flex-shrink: 0;
+  }
+
+  .card--featured {
+    width: 45.4rem;
+  }
+}
+
 .card--featured {
-  max-width: 45.4rem;
+  overflow: hidden;
+}
+
+.card--featured::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16rem;
+  background: var(--gradient-featured-top);
+  pointer-events: none;
+  border-radius: 2.4rem 2.4rem 0 0;
+}
+
+.card__header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin-bottom: 2.8rem;
+}
+
+.card--featured .card__header {
+  justify-content: space-between;
+  margin-bottom: 3.6rem;
+}
+
+.card__icon {
+  display: block;
+  height: 5.3rem;
+  width: auto;
+  max-width: fit-content;
+  flex-shrink: 0;
 }
 
 .card__badge {
-  position: absolute;
-  top: 3.2rem;
-  right: 3.2rem;
+  flex-shrink: 0;
   padding: 0.8rem 1.4rem;
   font-size: 1.4rem;
   font-weight: 500;
@@ -96,19 +137,9 @@ body {
   border-radius: 999rem;
 }
 
-.card__icon {
-  display: block;
-  height: 5.3rem;
-  width: auto;
-  margin-bottom: 2.8rem;
-  flex-shrink: 0;
-}
-
-.card--featured .card__icon {
-  margin-bottom: 3.6rem;
-}
-
 .card__title {
+  position: relative;
+  z-index: 1;
   font-size: 2.4rem;
   font-weight: 500;
   line-height: 1.2;
@@ -121,6 +152,8 @@ body {
 }
 
 .card__description {
+  position: relative;
+  z-index: 1;
   font-size: 1.6rem;
   font-weight: 400;
   line-height: 1.5;
@@ -133,6 +166,8 @@ body {
 }
 
 .card__price {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: baseline;
   gap: 0.4rem;
@@ -159,6 +194,8 @@ body {
 }
 
 .card__btn {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -200,6 +237,8 @@ body {
 }
 
 .card__features {
+  position: relative;
+  z-index: 1;
   list-style: none;
   display: flex;
   flex-direction: column;
@@ -224,7 +263,7 @@ body {
   background: url("img/check-icon.svg") center / contain no-repeat;
 }
 
-@media (max-width: 1279px) {
+@media (max-width: 899px) {
   .card--featured {
     order: -1;
   }

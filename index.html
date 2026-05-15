@@ -6,14 +6,16 @@
   <title>Pricing</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="pricing">
     <div class="pricing__grid">
       <article class="card">
-        <img class="card__icon" src="img/freelancer-icon.svg" alt="" width="54" height="65">
+        <div class="card__header">
+          <img class="card__icon" src="img/freelancer-icon.svg" alt="" width="54" height="65">
+        </div>
         <h2 class="card__title">Freelancer</h2>
         <p class="card__description">For solo designers launching standout portfolios.</p>
         <p class="card__price">
@@ -29,8 +31,10 @@
       </article>
 
       <article class="card card--featured">
-        <span class="card__badge">Most popular</span>
-        <img class="card__icon" src="img/agency-icon.svg" alt="" width="70" height="69">
+        <div class="card__header">
+          <img class="card__icon" src="img/agency-icon.svg" alt="" width="70" height="69">
+          <span class="card__badge">Most popular</span>
+        </div>
         <h2 class="card__title">Agency</h2>
         <p class="card__description">Ideal for growing agencies or collaborative design teams who need scalable templates.</p>
         <p class="card__price">
@@ -48,7 +52,9 @@
       </article>
 
       <article class="card">
-        <img class="card__icon" src="img/enterprise-icon.svg" alt="" width="65" height="64">
+        <div class="card__header">
+          <img class="card__icon" src="img/enterprise-icon.svg" alt="" width="65" height="64">
+        </div>
         <h2 class="card__title">Enterprise</h2>
         <p class="card__description">Custom solutions for large teams &amp; organizations.</p>
         <p class="card__price card__price--contact">Contact us</p>
